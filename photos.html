@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car photos: now and at Copart</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="17 used SUVs, now and at the US auction.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' transform='rotate(45 16 16)' fill='%23ffd23f' stroke='%2317201c' stroke-width='2'/%3E%3Cpath d='M9 19v-3l3-1 2-3h5l3 3 2 1v3Z' fill='%2317201c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="photos.css">
+<style>
+/* Same look as the car shortlist. A green plate is the car now, a yellow plate is the US auction. */
+:root{color-scheme:light dark;--hill:light-dark(#1d5a41,#10291f);--paper:light-dark(#f8faf9,#0f1612);--panel:light-dark(#edf2ef,#1a2620);--line:light-dark(#d3dfd9,#2c3b34);--ink:light-dark(#17201c,#edf2ee);--soft:light-dark(#4d5954,#b3beb8);--best:light-dark(#1d6b4a,#7fd1a8);--onb:light-dark(#fff,#0d2219);--sign:#ffd23f;--stop:light-dark(#b3261e,#ff9288);--no:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4 12 12M12 4 4 12' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:66px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}em{font-style:normal}[hidden]{display:none!important}
+.w{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+header{background:var(--hill);color:#f7faf6;padding-block:clamp(30px,5vw,54px) clamp(26px,4vw,40px);display:grid;gap:14px}
+h1{font-size:clamp(38px,7vw,62px);line-height:1;font-weight:800;text-wrap:balance}
+header p{font-size:18px;text-wrap:pretty}
+.new{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;justify-self:start;margin-top:4px;padding:13px 18px 10px 14px;border-radius:10px;background:#f7faf6;color:#17201c;text-decoration:none;line-height:1.3}.new b{font-weight:800}.new u{text-underline-offset:3px}
+.new i{width:30px;height:30px;background:#b3261e;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);position:relative}.new i::after{content:"";position:absolute;inset:6px;background:#fff;-webkit-mask:var(--no) center/contain no-repeat;mask:var(--no) center/contain no-repeat}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:6px 0 0}.pick input{position:absolute;opacity:0;width:1px;height:1px}.pick span{display:block;min-height:44px;padding:11px 14px 7px;border:2px solid currentColor;border-radius:8px;font-weight:600;font-size:16px;line-height:1.35;cursor:pointer}.pick input:checked+span{background:var(--sign);border-color:var(--sign);color:#17201c}.pick input:focus-visible+span{outline:3px solid var(--sign);outline-offset:3px}
+#jump{position:sticky;top:0;z-index:5;display:flex;justify-content:safe center;gap:2px;overflow-x:auto;padding:0 8px;background:var(--panel);border-bottom:1px solid var(--line);scrollbar-width:none}#jump::-webkit-scrollbar{display:none}
+#jump a{flex:none;display:flex;align-items:center;min-height:50px;padding:4px 9px 0;font-weight:600;font-size:15px;text-decoration:none;border-bottom:3px solid transparent}#jump a[aria-current]{border-color:var(--sign)}
+#warn{margin-block:22px 0;padding:14px 18px 11px;border-radius:10px;background:var(--sign);color:#17201c;font-weight:600}
+#cars{display:grid;gap:0 52px}@media(min-width:1080px){#cars{grid-template-columns:1fr 1fr}}
+.car{padding-block:30px 20px;border-bottom:1px solid var(--line);display:grid;gap:11px;align-content:start}
+.hd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}h2{font-size:clamp(25px,4vw,32px);line-height:1.1;font-weight:800;padding-top:4px}.pr{margin-left:auto;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;padding-top:4px}.hd p{flex-basis:100%;color:var(--soft)}
+.pill{display:inline-block;padding:5px 10px 2px;border-radius:6px;font-weight:800;font-size:15px;line-height:1.3;white-space:nowrap}.pill.first{background:var(--best);color:var(--onb)}.pill.backup{box-shadow:inset 0 0 0 2px var(--best);color:var(--best)}.pill.maybe{background:var(--sign);color:#17201c}.pill.skip{box-shadow:inset 0 0 0 2px var(--stop);color:var(--stop)}
+.top{margin-top:-20px!important}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+footer{background:var(--hill);color:#f7faf6;padding-block:34px 44px;display:grid;gap:14px}footer h3{font-size:22px;line-height:1.2;font-weight:800}footer ul{display:grid;gap:7px;padding-left:20px;list-style:disc;max-width:70ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="w">
+  <p class="top"><a href="./">Back to the car list</a></p>
+  <h1>Now and at Copart</h1>
+  <p>The photo from the ad, next to the one from the US auction. Tap a photo to make it bigger.</p>
+  <a class="new" href="#c-124277658"><i aria-hidden="true"></i><span><b>New: the black X4 from 2019 was flooded.</b> <u>See its Copart photo</u></span></a>
+  <fieldset class="pick" aria-label="Which cars"><label><input type="radio" name="f" value="all" checked><span>All 17 cars</span></label><label><input type="radio" name="f" value="us"><span>10 with a US photo</span></label></fieldset>
+</header>
+<nav id="jump" aria-label="Cars"></nav>
+<main class="w"><p id="warn" role="status" hidden>The photos didn't load. Check your internet, then reload the page.</p><div id="cars"></div></main>
+<footer class="w">
+  <h3>About these photos</h3>
+  <ul>
+    <li><b>Now:</b> from the 17 ads on myauto.ge, on 25 December 2026.</li>
+    <li><b>US photos:</b> from <a href="https://autoauctionhistory.com">AutoAuctionHistory</a>, Copart and IAAI. IAAI is another big US auction, like Copart.</li>
+    <li><b>Only one US photo each</b> is free. AutoAuctionHistory sells the rest for $6 a car.</li>
+    <li><b>All the photos load from those sites.</b> If an ad is deleted, its photos disappear here too.</li>
+  </ul>
+</footer>
+
+<script src="cars.js"></script>
+<script src="photos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),WORD={first:'See first',backup:'Backup',maybe:'Maybe',skip:'Skip'},ORD=['first','backup','maybe','skip'];
+// my pick first, then the backup, the maybes and the ones to skip
+const L=[...CARS].sort((x,y)=>ORD.indexOf(x.v)-ORD.indexOf(y.v));
+$('cars').innerHTML=L.map(a=>`<article class="car" id="c-${a.ad}"><div class="hd"><h2>${a.s}</h2><em class="pill ${a.v}">${WORD[a.v]}</em><span class="pr">$${a.p.toLocaleString('en-US')}</span><p>${a.w} <a href="./#c-${a.ad}">Offer and checks</a></p></div>
+<div class="pics">${Photos.pair(a)}${Photos.links(a)}</div></article>`).join('');
+$('jump').innerHTML=L.map(a=>`<a href="#c-${a.ad}">${a.s}</a>`).join('');
+
+// which cars, and where you are
+const nav=[...$('jump').children],seen=new Set,eye=new IntersectionObserver(l=>{for(const x of l)seen[x.isIntersecting?'add':'delete']('#'+x.target.id);if(!seen.size)return;for(const n of nav)seen.has(n.hash)?n.setAttribute('aria-current','true'):n.removeAttribute('aria-current');const n=nav.find(n=>seen.has(n.hash));$('jump').scrollTo({left:n.offsetLeft-$('jump').clientWidth/2+n.offsetWidth/2})},{rootMargin:'-25% 0px -70% 0px'});
+document.querySelectorAll('.car').forEach(e=>eye.observe(e));
+const only=()=>{const us=document.querySelector('[name=f]:checked').value=='us';L.forEach((a,i)=>{$('c-'+a.ad).hidden=nav[i].hidden=us&&!Photos.us(a)})};
+document.querySelectorAll('[name=f]').forEach(e=>e.addEventListener('change',only));only();
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+}
+</script>
+</body>
+</html>
