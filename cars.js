@@ -63,7 +63,7 @@ return[
  {ad:122796890,s:'Black XC60',d:'2020',v:'skip',w:'Papers say parts only.',c:'#15171a',b:'suv',e:'vol',f:'x',y:20,p:21237,k:70668,h:48,why:'The US paper says parts only.',vin:'YV4102RK0L1558852',rec:AH+'volvo/xc60/0550376099-volvo_xc60_t5_momentum/',x:[[UN,0,0,.65,1400],['Rear 4x4 pump',80,180,.25,300]],q:[6,7,5,8,2],hp:250,z:7,gc:216,dr:'4x4',on:'mid-August',vw:3472,r:'paper',
   no:'The US paper says parts only.',good:['Brown leather','70,668 km, shown on the dash'],bad:['US papers: parts only','Very hard to sell later','Tyre warning on the dash'],
   me:"Don't buy it at any price."},
- {ad:124210545,s:'XC90',d:'White, 2019',v:'skip',w:'Good car, but white.',c:'#eef0f2',b:'suv',e:'vol',f:'v',y:19,p:20000,k:100000,km:1,h:12,why:'No US record found. The front bumper is scraped.',x:[['Bumper and hidden damage',0,0,.2,400],['Rear 4x4 pump',80,180,.25,300],['Supercharger',90,180,.25,900]],q:[5,8,6,8,6],L:[12.4,9],dep:[1400,250],hp:310,z:6.5,gc:223,dr:'4x4',of:17500,lim:18500,on:'late November',vw:901,r:'white',
-  arg:'The front bumper is scraped.',good:['Lowest risk here','Soft and roomy','Black leather and wood'],bad:['White','No km photo','Front bumper is scraped'],
-  you:'No white cars.',me:"The best car here that you don't want. It asks $4,000 less than a similar one, so ask why."}];
+ {ad:124210545,s:'White XC90',d:'White, 2019',v:'skip',w:'Great all-rounder, but white.',c:'#eef0f2',b:'suv',e:'vol',f:'v',y:19,p:20000,k:100000,km:1,h:12,why:'No US record found. The ad calls it a dealer centre car. The front bumper is scraped.',x:[['Bumper and hidden damage',0,0,.2,400],['Rear 4x4 pump',80,180,.25,300],['Supercharger',90,180,.25,900]],q:[5,8,6,8,6],L:[12.4,9],dep:[1400,250],hp:310,z:6.5,gc:238,dr:'4x4',of:17500,lim:18500,on:'late November',vw:936,r:'white',
+  arg:'The front bumper is scraped.',good:['Lowest risk here','Soft, roomy and high','Dealer centre car, says the ad'],bad:['White','Km not shown, VIN half hidden','Front bumper is scraped'],
+  you:'No white cars.',me:"The best all-rounder here you could buy, if white is OK. It asks $4,000 less than a similar one, so ask why."}];
 })();
