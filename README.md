@@ -1,6 +1,6 @@
 # Car shortlist
 
-17 used SUVs compared: trips, costs, faults, and photos now and at the US auction.
+18 used SUVs compared: trips, costs, faults, and photos now and at the US auction.
 
 **Open it:** https://gilavi.github.io/car-shortlist/
 

@@ -1,4 +1,4 @@
-// The 17 cars, for both pages. Change a price, a verdict or a word here.
+// The 18 cars, for both pages. Change a price, a verdict or a word here.
 // v: my word on it, w: why. h: history points. x: faults only this car has. q: twisty, soft, rough, interior, resale
 // of/lim: my offer and limit. on: on sale since. vw: views. km: 1 when the mileage isn't proven. r: which of your rules it breaks. no: never buy
 // ad: its number on myauto.ge. rec: its US auction record. rl: what that link says
@@ -33,6 +33,10 @@ return[
   go:'Ask for the VIN and check it before you go.',out:"The suspension won't rise, or it jerks in tight turns.",arg:'Its air suspension is at the age where it fails.',
   good:['420 hp, 5.5 s to 100','Red leather, Alcantara wheel','Lifts itself on rough roads'],bad:['Air suspension is likely to fail','Highest repair costs here','No VIN'],
   you:'Porsche service and fuel cost too much.',me:'Only far below the asking price. Test that the suspension goes up and down.'},
+ {ad:124409898,s:'Silver XC90',d:'B5, 2021',v:'backup',w:'Great all-rounder, but 168,000 km.',c:'#aeb4ba',b:'suv',e:'vol',f:'v',y:21,p:20500,k:168176,h:15,why:'No VIN in the ad, but the Toyota dealer sells it.',x:[[UN,0,0,.15,500],['Timing belt, if it was never changed',0,0,.5,450],['Shocks',100,200,.5,500],['Rear 4x4 pump',80,180,.25,300],['48-volt battery or starter',60,200,.3,600]],q:[5,8,6,7,5],L:[10.7,8.4],dep:[1500,270],hp:250,z:7.7,gc:223,dr:'4x4',of:19000,lim:20000,on:'9 December',vw:818,
+  go:'Ask the dealer for the VIN, the service history and the timing belt.',out:'There is no service history, or it burns oil.',arg:'It has 168,176 km, and the ad has no VIN.',
+  good:['Newest 4x4 here, sold by a dealer','168,176 km shown on the dash','Soft, roomy, 9 L/100 km on its dash'],bad:['A lot of km, so more repairs','No VIN in the ad','No glass roof, fewer extras'],
+  me:'About level with the X5 30d on your trips: better at home, on snow and on clay, worse on long roads. But it has twice the km.'},
  {ad:123902555,s:'X5 35i 2017',d:'Brown, 2017',v:'backup',w:'Cheap for its km. US crash.',c:'#7a5f4a',b:'suv',e:'n55',f:'p',y:17,p:18000,k:86400,h:28,why:'US front crash, sold for $8,600 in February.',x:[[FR,0,0,.45,800]],q:[6,7,6,6,6],vin:'5UXKR0C39H0X77744',rec:AH+'bmw/x5/efea1aa003-bmw_x5_xdrive35i/',hp:306,z:6.5,gc:209,dr:'4x4',of:15500,lim:16500,on:'early November',vw:1174,
   go:'Put it on a lift and look at the front frame.',out:'The front frame was bent or welded.',arg:'It sold for $8,600 after a front crash in February.',
   good:['About $2,000 below similar ones','Leaves you about $5,000','Real 4x4, 86,427 km'],bad:['Front crash in the US','Water pump is due soon','Drinks more than the diesel'],
@@ -63,7 +67,7 @@ return[
  {ad:122796890,s:'Black XC60',d:'2020',v:'skip',w:'Papers say parts only.',c:'#15171a',b:'suv',e:'vol',f:'x',y:20,p:21237,k:70668,h:48,why:'The US paper says parts only.',vin:'YV4102RK0L1558852',rec:AH+'volvo/xc60/0550376099-volvo_xc60_t5_momentum/',x:[[UN,0,0,.65,1400],['Rear 4x4 pump',80,180,.25,300]],q:[6,7,5,8,2],hp:250,z:7,gc:216,dr:'4x4',on:'mid-August',vw:3472,r:'paper',
   no:'The US paper says parts only.',good:['Brown leather','70,668 km, shown on the dash'],bad:['US papers: parts only','Very hard to sell later','Tyre warning on the dash'],
   me:"Don't buy it at any price."},
- {ad:124210545,s:'White XC90',d:'White, 2019',v:'skip',w:'Great all-rounder, but white.',c:'#eef0f2',b:'suv',e:'vol',f:'v',y:19,p:20000,k:100000,km:1,h:12,why:'No US record found. The ad calls it a dealer centre car. The front bumper is scraped.',x:[['Bumper and hidden damage',0,0,.2,400],['Rear 4x4 pump',80,180,.25,300],['Supercharger',90,180,.25,900]],q:[5,8,6,8,6],L:[12.4,9],dep:[1400,250],hp:310,z:6.5,gc:238,dr:'4x4',of:17500,lim:18500,on:'late November',vw:936,r:'white',
+ {ad:124210545,s:'White XC90',d:'White, 2019',v:'skip',w:'Great all-rounder, but white.',c:'#eef0f2',b:'suv',e:'vol',f:'v',y:19,p:20000,k:100000,km:1,h:12,why:'No US record found. The ad calls it a dealer centre car. The front bumper is scraped.',x:[['Bumper and hidden damage',0,0,.2,400],['Rear 4x4 pump',80,180,.25,300],['Supercharger',90,180,.25,900]],q:[5,8,6,8,6],L:[12.4,9],dep:[1400,250],hp:310,z:6.5,gc:223,dr:'4x4',of:17500,lim:18500,on:'late November',vw:936,r:'white',
   arg:'The front bumper is scraped.',good:['Lowest risk here','Soft, roomy and high','Dealer centre car, says the ad'],bad:['White','Km not shown, VIN half hidden','Front bumper is scraped'],
-  you:'No white cars.',me:"The best all-rounder here you could buy, if white is OK. It asks $4,000 less than a similar one, so ask why."}];
+  you:'No white cars.',me:"If white is OK, take it over the silver one: fewer km, more power, more extras. It asks $4,000 less than a similar one, so ask why."}];
 })();
