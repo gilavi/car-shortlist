@@ -222,7 +222,7 @@ h1{font-size:clamp(42px,7.6vw,72px);line-height:1;font-weight:800;text-wrap:bala
   </div></details>
 </footer>
 
-<script src="cars.js?v=7"></script>
+<script src="cars.js?v=8"></script>
 <script src="photos.js?v=6"></script>
 <script>
 {
@@ -349,7 +349,7 @@ const danger=a=>{const r=score(a)[0];return r<=35?'Low':r<=60?'Medium':'High'}; 
 
 // what to check: [id, what is fine, how to see it, dollars off if it isn't, why to walk away]. 0 dollars means walk away
 const checks=a=>[a.vin?['v','The VIN is the same everywhere','Windshield, door and papers.',0,"the VINs don't match"]:['v','They send a clean VIN','Look it up on autoauctionhistory.com first.',0,'there is no clean VIN'],
- ...(a.hist?[['h',...a.hist]]:[]),['c','It starts cold without smoke','No rattle either.',0,'it smokes or rattles when cold'],...(a.km?[['k','The km are real','The scan and the dash say the same.',0,"the km don't match"]]:[]),
+ ...(a.hist?[['h',...a.hist]]:[]),['c','It starts cold without smoke','No rattle either. Ask them not to start it before you come.',0,'it smokes or rattles when cold'],...(a.km?[['k','The km are real','The scan and the dash say the same.',0,"the km don't match"]]:[]),
  ['s','The scan is clean','No airbag or hidden faults.',800],['p','The paint is even','The gauge finds no thick filler.',600],...E[a.e].k,...(a.ck||[]),['l','The frame is straight','Look underneath, on a lift.',0,'the frame is damaged'],['reg','No ban or loan on it','A paper from the <a href="https://www.sa.gov.ge/p/vehiclelegal">Service Agency</a> shows it. From 30 GEL, call 1272.',0,'it has a ban or a loan']];
 // where the checks stand: how many are done, and my offer and limit after the problems found
 const verdict=a=>{const L=checks(a),k=note(a).k,bad=L.filter(c=>k[c[0]]<0),n=L.filter(c=>k[c[0]]).length,all=L.length,stop=bad.find(c=>!c[3]),cut=bad.reduce((s,c)=>s+c[3],0);
@@ -438,7 +438,7 @@ const ANS={Y:'Yes',y:'Likely',n:'Not likely',N:'No'},HAS=Object.fromEntries(C.ma
 const kit=a=>Object.entries(ANS).map(([v,l])=>{const x=FK.filter(k=>HAS[a.ad][k]==v);return x.length?`<div><dt>${l}</dt><dd>${x.map(k=>{const w=(FW[a.ad]||{})[k];return low(FL[k])+(w?` (${w})`:'')}).join(', ')}</dd></div>`:''}).join('');
 
 // what the seller said on the phone, and what the CARFAX shows
-const told=({call:k,fax:x})=>(k?`<div class="sec call"><h4>From your call, ${k.on}</h4><dl class="fx">${[...k.t,['Where',k.at+'.'],['When',k.go]].map(([t,s])=>`<dt>${t}</dt><dd>${s}</dd>`).join('')}</dl>${k.but?`<ul class="gb"><li class="no"><b>It doesn't fit.</b> ${k.but}</li></ul>`:'<p class="n">This is what the seller said.</p>'}</div>`:'')+(x?`<div class="sec call"><h4>From the CARFAX</h4><dl class="fx">${x.t.map(([t,s])=>`<dt>${t}</dt><dd>${s}</dd>`).join('')}</dl><p class="n">${x.n}</p></div>`:'');
+const told=({call:k,fax:x})=>(k?`<div class="sec call"><h4>From your call, ${k.on}</h4><dl class="fx">${[...k.t,['Where',k.at+'.'],['When',k.go]].map(([t,s])=>`<dt>${t}</dt><dd>${s}</dd>`).join('')}</dl>${k.but?`<ul class="gb"><li class="no"><b>It doesn't fit.</b> ${k.but}</li></ul>`:k.t.length?'<p class="n">This is what the seller said.</p>':''}</div>`:'')+(x?`<div class="sec call"><h4>From the CARFAX</h4><dl class="fx">${x.t.map(([t,s])=>`<dt>${t}</dt><dd>${s}</dd>`).join('')}</dl><p class="n">${x.n}</p></div>`:'');
 
 // the list
 const TABS=[['view','Summary'],['check','Checks'],['cost','Costs'],['price','Price']],meta=a=>`${a.s.includes('20'+a.y)?'':`20${a.y}, `}${nb(N(a.k)+' km')}`;
@@ -448,7 +448,7 @@ $('keepers').innerHTML=C.map(a=>`<details class="row${MY.includes(a)?' fav':''}"
 <div class="sec"><h4>Facts</h4><dl class="facts">${[['Power',a.hp+' hp'],['0 to 100',a.z.toFixed(1)+' s'],['Drive',a.dr],['Clearance',a.gc+' mm'],['Seats',SEAT[a.ad].m],['Screen',SEAT[a.ad].s],['Boot',G[a.ad].boot?G[a.ad].boot+' L':'Open bed'],['Km',a.km?N(a.k)+', not proven':N(a.k)]].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="n rs"></p><details class="fold"><summary>What it has</summary><dl class="kit">${kit(a)}</dl></details></div>
 <div class="sec"><label class="note"><b>Your note</b><textarea id="n-${a.ad}" placeholder="What you saw, what they said"></textarea></label><p class="n">Your notes and checks stay on this device.</p><p class="n vin">${a.vin?'VIN '+a.vin:'No VIN in the ad.'}</p></div></div>
 <div class="pan p-check"></div><div class="pan p-cost"></div><div class="pan p-price"></div></div></details>`).join('');
-$('calls').hidden=!C.some(a=>a.call);$('calls').lastChild.innerHTML=C.filter(a=>a.call).sort((x,y)=>/^Call/.test(x.call.go)-/^Call/.test(y.call.go)).map(a=>`<li><a href="#c-${a.ad}"><b>${a.s}</b><span>${a.call.at}. ${a.call.go}</span></a></li>`).join('');
+$('calls').hidden=!C.some(a=>a.call);$('calls').lastChild.innerHTML=C.filter(a=>a.call).sort((x,y)=>(x.call.i||9)-(y.call.i||9)).map(a=>`<li><a href="#c-${a.ad}"><b>${a.call.i?a.call.i+'. ':''}${a.s}</b><span>${a.call.at}. ${a.call.go}</span></a></li>`).join('');
 {const T=C.filter(a=>!a.call&&/^Ask/.test(a.go)).sort((x,y)=>(y.my||0)-(x.my||0)||x.p-y.p);$('todo').hidden=!T.length;$('todo').lastChild.innerHTML=T.map(a=>`<li><a href="#c-${a.ad}"><b>${a.s}</b><span>${a.go}</span></a></li>`).join('')}
 $('fresh').lastChild.innerHTML=C.filter(a=>a.nw).map(a=>`<li><a href="#c-${a.ad}"><b>${a.s}</b><span>${USD(a.p)}</span></a></li>`).join('');
 $('cnt').textContent=C.length;document.querySelectorAll('[data-my]').forEach(e=>e.textContent=MY.length);$('all-n').textContent=`All ${C.length}`;$('new-n').textContent=`New ${C.filter(a=>a.nw).length}`;$('ads-n').textContent=Object.values(ADS).flat().length;
