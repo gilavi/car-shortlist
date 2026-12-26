@@ -70,7 +70,7 @@ document.querySelectorAll('.car').forEach(e=>eye.observe(e));
 const only=()=>{const f=document.querySelector('[name=f]:checked').value;L.forEach((a,i)=>{$('c-'+a.ad).hidden=nav[i].hidden=f=='us'&&!Photos.us(a)||f=='new'&&!a.nw})};
 $('n-all').textContent=`All ${L.length} cars`;$('n-new').textContent=`${L.filter(a=>a.nw).length} new`;$('n-us').textContent=`${L.filter(Photos.us).length} with a US photo`;
 document.querySelectorAll('[name=f]').forEach(e=>e.addEventListener('change',only));only();
-if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});
 }
 </script>
 </body>
