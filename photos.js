@@ -11,6 +11,7 @@ const P={
  124497717:{n:15,q:1,c:10,us:['Copart','Sep 2022','Front crushed.','Salvage papers. 40,436 km then.',CP+'LPP364/e6d9da3ff5f1432a951b22fb8bb1e467_ful.jpg',10]},
  124327545:{n:15,q:2,c:1,us:['Copart','Sep 2024','Hail damage.','Normal papers. 101,948 km then.',AH+'8XI5jTWOSQQ4OVyImmpkVBDFND/bmw-x5-xdrive35i-5UXKR0C57J0X89463.jpg',15]},
  124544946:{n:7,q:2,c:1,in:2,no:ASK},
+ 124344327:{n:15,q:1,c:1,us:['IAAI','July 2022','Hit from behind.','Salvage papers. 39,284 km then. An airbag looks open.',AH+'92w7CSXLxzO4DuWMZ2DXzB1r/volvo-xc90-momentum-YV4A22PK1K1449232.jpg',11]},
  124530585:{n:12,q:1,c:8,y:84,in:10,no:ASK},
  123667446:{n:15,q:1,c:9,us:['IAAI','Feb 2026','Front damage.','Salvage papers. 126,079 km then.',AH+'92w7CSXMF2W4uYYRedAWJp1r/bmw-x4-m40i-5UXXW7C59J0W63824.jpg',16]},
  124301325:{n:10,q:0,c:2,y:80,in:10,no:'The ad hides most of the VIN. But this inside photo looks like a US auction: see the key tag and the notes on the window.'},
@@ -19,12 +20,8 @@ const P={
  124540869:{n:15,q:1,c:3,in:8,no:ASK},
  124441197:{n:12,q:0,c:1,us:['Copart','Dec 2025','Vandalised.','Salvage papers. Km not recorded.',AH+'8XI5jTWOSQP4Z7T3WsRytZDFND/bmw-x5-xdrive35i-5UXKR0C50F0P03904.jpg']},
  124210545:{n:5,q:2,c:3,in:1,no:'The ad hides most of the VIN. Ask the seller for it.'},
- 124533951:{n:10,q:4,c:3,in:6,no:ASK},
- 124253826:{n:12,q:4,c:4,us:['IAAI','May 2025','Front bumper gone.','The record says it was hit from behind too. 110,504 km then.','https://vis.iaai.com/resizer?imageKeys=42333182~SID~B111~S0~I1~RW2576~H1932~TH0&width=845&height=633',17]},
  124530624:{n:11,q:1,c:3,y:88,us:['Copart','Oct 2025','Small dents.','Clean papers. 179,575 km then.',CP+'ids-c-prod-lpp/0925/777d7cee1f8043ad93fca1c7b5a1cc31_ful.jpg',14]},
- 124224624:{n:11,q:2,c:2,us:['IAAI','Aug 2025','Front crash.','Salvage papers.',AH+'92w7CSXMEyO4OUhvtijhPx1r/bmw-x5-sdrive35i-5UXKR2C57J0Z15543.jpg']},
  122796890:{n:11,q:7,c:3,us:['Copart','Nov 2024','Back bumper loose.','Papers: parts only.',AH+'8XI5jTWOSQP4jqdcNT8jNtDFND/volvo-xc60-t5-momentum-YV4102RK0L1558852.jpg']},
- 124535208:{n:15,q:0,c:1,in:15,no:ASK},
  124483317:{n:9,q:0,c:6,us:['Copart','July 2026','Front crash.','Papers: parts or scrap only.',AH+'8XI5jTWOSQP4uTOjvzaOvlDFND/bmw-x4-xdrive30i-5UX2V1C02L9D00314.jpg']},
  124277658:{n:10,q:6,c:1,us:['Copart','Jan 2020','Flooded.','Salvage papers. Km not recorded.',AH+'8XI5jTWOSQP4uUgM1erCBRDFND/2019-bmw-x4-xdrive3-xdrive30i-5UXUJ3C50KLG57455.jpg']}};
 

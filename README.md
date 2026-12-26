@@ -6,9 +6,9 @@ Used SUVs compared: trips, costs, faults, and photos now and at the US auction.
 
 ## Files
 
-- `index.html`: the car list, the comparison and the trips
+- `index.html`: every car on one road, the side by side table, the car list and the trips
 - `photos.html`: all the photos on one page
-- `cars.js`: the cars. Change a price or a verdict here
+- `cars.js`: the cars, all 4x4. Change a price or the advice here
 - `photos.js` and `photos.css`: the photos. They load straight from myauto.ge and the auction sites, so there are no copies here
 
 ## Change something
