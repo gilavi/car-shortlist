@@ -1,7 +1,9 @@
-// The 18 cars, for both pages. Change a price, a verdict or a word here.
+// The cars, for both pages. Change a price, a verdict or a word here.
 // v: my word on it, w: why. h: history points. x: faults only this car has. q: twisty, soft, rough, interior, resale
 // of/lim: my offer and limit. on: on sale since. vw: views. km: 1 when the mileage isn't proven. r: which of your rules it breaks. no: never buy
 // ad: its number on myauto.ge. rec: its US auction record. rl: what that link says
+// nw: 1 for the cars added on 26 December, they get a New mark. ck: checks only this car needs
+// To add a car: a line here, its photos in photos.js, and its number in G, SEAT and FX in index.html
 const CUS='Customs, my guess'; // the cost sums look for this name
 const CARS=(()=>{
 const UN='Hidden crash damage',FR='Hidden damage from the front crash';
@@ -15,11 +17,11 @@ return[
  {ad:123008303,s:'X4 M40i',d:'Blue, 2019',v:'maybe',w:'Most fun, but over budget.',c:'#1f6fd6',b:'cpe',e:'b58',f:'m',y:19,p:24900,k:115000,km:1,h:25,why:'No VIN and no km photo.',x:[[UN,0,0,.25,600]],q:[9,5,5,8,6],hp:355,z:4.8,gc:204,dr:'4x4',of:21500,lim:22500,on:'late August',vw:3386,
   go:'Ask for the VIN and a photo of the km.',out:'The VIN shows opened airbags, a flood or bad papers.',arg:'The ad has no VIN and no km photo.',
   good:['Fastest here: 4.8 s to 100','Best in bends','Red and black leather'],bad:['About $2,000 over budget','No VIN, no km photo','Strangely cheap'],
-  you:'Worth considering.',me:'Great car, wrong price. It is the cheapest of 10 like it, so something may be wrong.'},
+  you:'Worth considering.',me:'Great car, wrong price. The two older M40i ask over $7,000 less, but both had damage in the US.'},
  {ad:122480237,s:'Blue Cayenne',d:'V6, 2017',v:'maybe',w:'Great to drive, but overpriced.',c:'#3b3768',b:'suv',e:'vr6',f:'c',y:17,p:21300,k:128656,h:25,why:'No VIN, so a US crash could be hidden.',x:[[UN,0,0,.35,700]],q:[8,6,8,8,5],hp:300,z:7.7,gc:215,dr:'4x4',of:17500,lim:19000,on:'mid-July',vw:3168,
   go:'Ask for the VIN and check it before you go.',out:'It jerks in slow, tight turns.',arg:'The ad has no VIN.',
   good:['Better in bends than an X5','Alcantara seats, glass roof','Seems to have normal springs'],bad:['Costs thousands more than similar ones','No VIN','4x4 transfer case is a weak point'],
-  you:'A favourite, but Porsche service is expensive.',me:'Only with a clean VIN, and $19,000 at most. It has been on sale since July.'},
+  you:'A favourite, but Porsche service is expensive.',me:'See the Cayenne 2016 first. It has the same engine and fewer km, and it asks $4,800 less. For this one, pay $19,000 at most, and only with a clean VIN.'},
  {ad:124497717,s:'Red Cayenne',d:'V6, 2017',v:'skip',w:'The whole front was crushed.',c:'#d0202e',b:'suv',e:'vr6',f:'c',y:17,p:21000,k:74830,h:40,why:'Front crushed in the US, salvage title.',x:[['Hidden damage from the crushed front',0,0,.55,1000],['Airbags not replaced properly',0,0,.45,800]],q:[8,6,8,6,3],vin:'WP1AA2A27HKA91845',rec:AH+'porsche/cayenne/0a4795d6e9-2017_porsche_cayenne/',hp:300,z:7.7,gc:215,dr:'4x4',of:15000,lim:16000,on:'16 December',vw:281,r:'skip',
   arg:'The front was crushed, and it has a salvage title.',good:['Low km: 74,830','Good in bends'],bad:['Whole front crushed in 2022','Airbags may not be right','Hard to sell later'],
   you:'A favourite.',me:'Skip it. If you still go, have the frame measured first.'},
@@ -33,10 +35,27 @@ return[
   go:'Ask for the VIN and check it before you go.',out:"The suspension won't rise, or it jerks in tight turns.",arg:'Its air suspension is at the age where it fails.',
   good:['420 hp, 5.5 s to 100','Red leather, Alcantara wheel','Lifts itself on rough roads'],bad:['Air suspension is likely to fail','Highest repair costs here','No VIN'],
   you:'Porsche service and fuel cost too much.',me:'Only far below the asking price. Test that the suspension goes up and down.'},
- {ad:124409898,s:'Silver XC90',d:'B5, 2021',v:'backup',w:'Great all-rounder, but 168,000 km.',c:'#aeb4ba',b:'suv',e:'vol',f:'v',y:21,p:20500,k:168176,h:15,why:'No VIN in the ad, but the Toyota dealer sells it.',x:[[UN,0,0,.15,500],['Timing belt, if it was never changed',0,0,.5,450],['Shocks',100,200,.5,500],['Rear 4x4 pump',80,180,.25,300],['48-volt battery or starter',60,200,.3,600]],q:[5,8,6,7,5],L:[10.7,8.4],dep:[1500,270],hp:250,z:7.7,gc:223,dr:'4x4',of:19000,lim:20000,on:'9 December',vw:818,
-  go:'Ask the dealer for the VIN, the service history and the timing belt.',out:'There is no service history, or it burns oil.',arg:'It has 168,176 km, and the ad has no VIN.',
-  good:['Newest 4x4 here, sold by a dealer','168,176 km shown on the dash','Soft, roomy, 9 L/100 km on its dash'],bad:['A lot of km, so more repairs','No VIN in the ad','No glass roof, fewer extras'],
-  me:'About level with the X5 30d on your trips: better at home, on snow and on clay, worse on long roads. But it has twice the km.'},
+ {ad:124327545,nw:1,s:'Brown X5',d:'35i, 2018',v:'backup',w:'Clean US papers. Only hail damage.',c:'#4b3a32',b:'suv',e:'n55',f:'p',y:18,p:19000,k:126566,h:10,why:'Only hail in the US, a normal title, and the km fit.',x:[['Hail dents',0,0,.1,300],['Rear air springs',100,180,.6,330]],q:[6,7,6,7,7],vin:'5UXKR0C57J0X89463',rec:AH+'bmw/x5/95012b22fb-bmw_x5_xdrive35i/',hp:306,z:6.5,gc:209,dr:'4x4',of:17500,lim:18500,on:'early December',vw:497,
+  go:'Ask for the CARFAX report that the ad promises.',out:'The CARFAX shows a crash or a flood.',arg:'It still has hail dents, and it has 126,566 km.',hist:['The CARFAX is real','Same VIN, 8 services, hail and no crash.',0,'the CARFAX is fake or shows a crash'],ck:[['a','The back sits level','It has rear air springs. Look again after an hour.',330]],
+  good:['Normal US title, only hail','7 seats, glass roof, heated seats front and back','Leaves you almost $4,000'],bad:['126,566 km, so the water pump is due','Written off by an insurer for the hail','Drinks more than the diesel'],
+  me:"The best backup for the X5 30d. It has the cleanest US papers in your budget. The dents aren't repaired, so look at the hood and roof in low light.",
+  xt:[['Price','The ad text still says $20,900, so it has already come down.']]},
+ {ad:124544946,nw:1,s:'Black XC90',d:'T6, 2019',v:'maybe',w:'Great on trips. The ad says little.',c:'#15171a',b:'suv',e:'vol',f:'v',y:19,p:19500,k:153000,km:1,h:25,why:'No VIN, no photo of the km, and the front bumper looks damaged.',x:[[UN,0,0,.3,600],['Front bumper repair',0,0,.7,350],['Timing belt, if it was never changed',0,0,.5,450],['Air suspension',100,220,.5,800],['Rear 4x4 pump',80,180,.25,300],['Supercharger',90,180,.25,900]],q:[5,8.5,7,8,6],L:[12.4,9],dep:[1400,250],hp:310,z:6.5,gc:223,dr:'4x4',of:16500,lim:17500,on:'21 December',vw:202,
+  go:'Ask for the VIN, the km and a photo of the front bumper corners.',out:"The suspension won't rise, or there are no service papers.",arg:'The front bumper looks damaged, and the ad has no VIN and no km photo.',ck:[['a','Suspension goes up and down','No warning on the dash.',800],['b','The bumper is only scratched','See the corner that is blurred in the photo.',350]],
+  good:['Soft and roomy, and can lift itself on bad roads','Black leather and the top extras','Summer and winter Michelins'],bad:['Front bumper looks damaged, and one corner is blurred in the photo','No VIN, and no photo of the 153,000 km','Air suspension can be expensive'],
+  me:'It takes the place of the silver XC90, which is no longer on sale. The extras are only what the ad says, so test them all. Ask when the timing belt was changed.'},
+ {ad:124530585,nw:1,s:'Cayenne 2016',d:'Blue V6, 2016',v:'maybe',w:'Cheap for its km. Get the VIN first.',c:'#22284f',b:'suv',e:'vr6',f:'c',y:16,p:16500,k:108000,h:20,why:'No VIN, and its two ads give different years.',x:[[UN,0,0,.25,600]],q:[8,6,8,7,6],hp:300,z:7.7,gc:215,dr:'4x4',of:15000,lim:16000,on:'19 December',vw:289,
+  go:'Ask for the VIN, the real year and the German service papers.',out:"The papers don't match, or it jerks in slow, tight turns.",arg:'The ad has no VIN, and two parts were repainted.',ck:[['y','The papers say 2016','The other ad says 2017. The name must be the seller\'s too.',0,"the papers don't match the ad"]],
+  good:['$4,800 less than the Blue Cayenne, with fewer km','European car, serviced at the dealer, says the ad','Leaves you about $6,000'],bad:['No VIN','In two ads: 2016 for $16,500 and 2017 for $19,000','Front bumper and a front fender repainted'],
+  me:'See it before the Blue Cayenne. Two sellers show the same photos, so ask who owns it and see the papers. The 4x4 transfer case is a weak point here too.'},
+ {ad:123667446,nw:1,s:'X4 M40i 2018',d:'Dark blue, 2018',v:'maybe',w:'Fast and in budget. Salvage papers.',c:'#1b2442',b:'cpe',e:'n5x',f:'o',y:18,p:17500,k:128000,h:30,why:'Front damage and a salvage title in the US.',x:[[FR,0,0,.45,900]],q:[8.5,4.5,4.5,7,4],vin:'5UXXW7C59J0W63824',rec:AH+'bmw/x4/44f58634a4-bmw_x4_m40i/',hp:355,z:4.9,gc:204,dr:'4x4',of:15500,lim:16500,on:'mid-October',vw:1907,
+  go:'Ask for photos from before the repair.',out:'The front frame was bent or welded.',arg:'It has a salvage title and no technical inspection.',
+  good:['355 hp, 4.9 s to 100','Tan leather','126,079 km in the US record, so the km look real'],bad:['Front damage and salvage title in the US','The ad says 2017, the US record says 2018','Firm ride, tight back seats'],
+  me:"The cheap way to an M40i. The seller says the airbags didn't open, so check that in the scan. The ad says the discount will be small. It will be hard to sell later."},
+ {ad:124301325,nw:1,s:'X4 M40i 2016',d:'Grey, 2016',v:'maybe',w:'Fast and in budget. Unknown history.',c:'#3d4147',b:'cpe',e:'n5x',f:'o',y:16,p:17300,k:125000,km:1,h:33,why:'Its photos look like a US auction, and most of the VIN is hidden.',x:[[UN,0,0,.45,900]],q:[8.5,4.5,4.5,6.5,5],hp:355,z:4.9,gc:204,dr:'4x4',of:15000,lim:16000,on:'early December',vw:605,
+  go:'Ask for the full VIN and what was repaired.',out:"They won't give the VIN, or the front frame was bent.",arg:'The inside photos look like a US auction, and the ad says nothing about it.',ck:[['a','Camera and parking sensors work','The note on the window names both.',400]],
+  good:['355 hp, 4.9 s to 100','Passed the technical inspection, says the ad','Black leather, heated front seats'],bad:['Its inside photos look like a US auction','Most of the VIN is hidden','No photo of the km'],
+  me:'Only with the full VIN. Notes on its window say front, camera, parking sensors and right wheel. Ask what was replaced. The km could be miles.'},
  {ad:123902555,s:'X5 35i 2017',d:'Brown, 2017',v:'backup',w:'Cheap for its km. US crash.',c:'#7a5f4a',b:'suv',e:'n55',f:'p',y:17,p:18000,k:86400,h:28,why:'US front crash, sold for $8,600 in February.',x:[[FR,0,0,.45,800]],q:[6,7,6,6,6],vin:'5UXKR0C39H0X77744',rec:AH+'bmw/x5/efea1aa003-bmw_x5_xdrive35i/',hp:306,z:6.5,gc:209,dr:'4x4',of:15500,lim:16500,on:'early November',vw:1174,
   go:'Put it on a lift and look at the front frame.',out:'The front frame was bent or welded.',arg:'It sold for $8,600 after a front crash in February.',
   good:['About $2,000 below similar ones','Leaves you about $5,000','Real 4x4, 86,427 km'],bad:['Front crash in the US','Water pump is due soon','Drinks more than the diesel'],
@@ -69,5 +88,5 @@ return[
   me:"Don't buy it at any price."},
  {ad:124210545,s:'White XC90',d:'White, 2019',v:'skip',w:'Great all-rounder, but white.',c:'#eef0f2',b:'suv',e:'vol',f:'v',y:19,p:20000,k:100000,km:1,h:12,why:'No US record found. The ad calls it a dealer centre car. The front bumper is scraped.',x:[['Bumper and hidden damage',0,0,.2,400],['Rear 4x4 pump',80,180,.25,300],['Supercharger',90,180,.25,900]],q:[5,8,6,8,6],L:[12.4,9],dep:[1400,250],hp:310,z:6.5,gc:223,dr:'4x4',of:17500,lim:18500,on:'late November',vw:936,r:'white',
   arg:'The front bumper is scraped.',good:['Lowest risk here','Soft, roomy and high','Dealer centre car, says the ad'],bad:['White','Km not shown, VIN half hidden','Front bumper is scraped'],
-  you:'No white cars.',me:"If white is OK, take it over the silver one: fewer km, more power, more extras. It asks $4,000 less than a similar one, so ask why."}];
+  you:'No white cars.',me:"If white is OK, take it over the black one. It has fewer km, and probably no air suspension to repair. It asks $4,000 less than a similar one, so ask why."}];
 })();

@@ -9,7 +9,11 @@ const P={
  123008303:{n:14,q:20,c:1,in:9,no:ASK},
  122480237:{n:9,q:17,c:2,in:4,no:ASK},
  124497717:{n:15,q:1,c:10,us:['Copart','Sep 2022','Front crushed.','Salvage papers. 40,436 km then.',CP+'LPP364/e6d9da3ff5f1432a951b22fb8bb1e467_ful.jpg',10]},
- 124409898:{n:9,q:0,c:2,in:7,no:ASK},
+ 124327545:{n:15,q:2,c:1,us:['Copart','Sep 2024','Hail damage.','Normal papers. 101,948 km then.',AH+'8XI5jTWOSQQ4OVyImmpkVBDFND/bmw-x5-xdrive35i-5UXKR0C57J0X89463.jpg',15]},
+ 124544946:{n:7,q:2,c:1,in:2,no:ASK},
+ 124530585:{n:12,q:1,c:8,y:84,in:10,no:ASK},
+ 123667446:{n:15,q:1,c:9,us:['IAAI','Feb 2026','Front damage.','Salvage papers. 126,079 km then.',AH+'92w7CSXMF2W4uYYRedAWJp1r/bmw-x4-m40i-5UXXW7C59J0W63824.jpg',16]},
+ 124301325:{n:10,q:0,c:2,y:80,in:10,no:'The ad hides most of the VIN. But this inside photo looks like a US auction: see the key tag and the notes on the window.'},
  123902555:{n:11,q:4,c:1,us:['Copart','Feb 2026','Front crash.',"83,861 km then. Its US paper isn't clear: code RR.",CP+'ids-c-prod-lpp/0126/abd588cf5d93419f93fcadf4b88d861e_hrs.jpg',13]},
  124409577:{n:15,q:6,c:6,k:'Year 2019. 130,000 km in the ad',us:['IAAI','Oct 2023','Front crash, little to see here.','Salvage papers. 140,082 km then, more than the ad says now.',AH+'92w7CSXLyFt48feYEbhJLJ1r/toyota-tacoma-4wd-trd-pro-5TFCZ5AN6KX193016.jpg']},
  124540869:{n:15,q:1,c:3,in:8,no:ASK},
@@ -32,8 +36,8 @@ const all=a=>{const{n,us}=P[a.ad];return[...(us?[{src:us[4],sm:us[4],us:1,t:`${u
 const nth=(a,i)=>i-1+(P[a.ad].us?1:0);
 const fig=(a,i,plate,src,alt,x,cap,us='')=>`<figure${us}><button type="button" class="ph" data-ad="${a.ad}" data-i="${i}" aria-label="${alt}. Make it bigger"><span class="plate">${plate}</span>${img(src,alt,soon+x)}</button><figcaption>${cap}</figcaption></figure>`;
 
-// a small one for the lists. The drawing under it stays if the photo is gone
-const thumb=(a,drawing='')=>`<span class="shot">${drawing}${img(now(a,P[a.ad].c,'thumbs'),'',soon)}</span>`;
+// a small one for the lists. The drawing under it stays if the photo is gone. myauto cuts its small photos in the middle, so a tall photo uses the big one
+const thumb=(a,drawing='')=>{const{c,y}=P[a.ad];return`<span class="shot">${drawing}${img(now(a,c,y?'large':'thumbs'),'',soon+(y?` style="object-position:50% ${y}%"`:''))}</span>`};
 // the pair: now, and at the auction, or the inside when there is no US photo
 const pair=a=>{const p=P[a.ad],u=p.us,km=p.k||`${a.s.includes('20'+a.y)?'':`Year 20${a.y}. `}${a.k.toLocaleString('en-US')} km${a.km?' in the ad':''}`;
  return`<div class="shots">${fig(a,nth(a,p.c),'Now',now(a,p.c),`${a.s} now`,` style="object-position:50% ${p.y||60}%"`,km)}${u?fig(a,0,`${u[0]}, ${u[1]}`,u[4],`${a.s} at ${u[0]} in ${u[1]}`,'',`<b>${u[2]}</b> ${u[3]}`,' class="us"'):fig(a,nth(a,p.in),'Inside',now(a,p.in),`${a.s} inside`,'',`<b>No US photo.</b> ${p.no}`)}</div>`};
