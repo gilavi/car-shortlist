@@ -53,13 +53,13 @@ footer{background:var(--hill);color:#f7faf6;padding-block:34px 44px;display:grid
   </ul>
 </footer>
 
-<script src="cars.js?v=5"></script>
-<script src="photos.js?v=5"></script>
+<script src="cars.js?v=6"></script>
+<script src="photos.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),BAD={skip:'Crushed',wet:'Flooded',paper:'Parts only'};
-// your 4 first, then the cheapest
-const L=[...CARS.slice(0,4),...CARS.slice(4).sort((x,y)=>x.p-y.p)];
+// your favourites first, then the cheapest
+const L=[...CARS.filter(a=>a.my),...CARS.filter(a=>!a.my).sort((x,y)=>x.p-y.p)];
 $('cars').innerHTML=L.map(a=>`<article class="car" id="c-${a.ad}"><div class="hd"><h2>${a.s}</h2>${BAD[a.r]?`<em class="pill skip">${BAD[a.r]}</em>`:''}<span class="pr">$${a.p.toLocaleString('en-US')}</span><p>${a.nw?'<em class="pill nu">New</em> ':''}${a.w} <a href="./#c-${a.ad}">Offer and checks</a></p></div>
 <div class="pics">${Photos.pair(a)}${Photos.links(a)}</div></article>`).join('');
 $('jump').innerHTML=L.map(a=>`<a href="#c-${a.ad}">${a.s}</a>`).join('');

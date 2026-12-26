@@ -15,6 +15,6 @@ Used SUVs compared: trips, costs, faults, and photos now and at the US auction.
 
 Edit a file, commit and push to `main`. The page updates in a minute or two.
 
-After a change in `cars.js` or `photos.js`, raise the number in `cars.js?v=5` and `photos.js?v=5` in both pages, so browsers don't mix old and new files.
+After a change in `cars.js` or `photos.js`, raise the number after `cars.js?v=` and `photos.js?v=` in both pages, so browsers don't mix old and new files.
 
 A new car needs a line in `cars.js`, its photos in `photos.js`, and its ad number in `G`, `SEAT` and `FX` in `index.html`.
